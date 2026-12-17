@@ -95,7 +95,7 @@
 
 {#if app.searchOpen}
 	<div class="scrim" transition:fade={{ duration: 180 }} onclick={close} role="presentation"></div>
-	<div class="panel" transition:fly={{ y: -22, duration: 260 }} role="dialog" aria-modal="true" aria-label="Поиск города" onkeydown={keys}>
+	<div class="panel" transition:fly={{ y: -22, duration: 260 }} role="dialog" aria-modal="true" aria-label="Поиск города" tabindex="-1" onkeydown={keys}>
 		<div class="bar">
 			<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" /></svg>
 			<input bind:this={input} bind:value={q} oninput={onInput} placeholder="Город, регион или страна…" aria-label="Название города" />
