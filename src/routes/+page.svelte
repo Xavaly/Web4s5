@@ -472,4 +472,52 @@
 	.rcard.add { place-items: center; grid-template-columns: 1fr; text-align: center; border-style: dashed; }
 	.plus { font-size: 26px; color: var(--accent); }
 	.row-btn { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    	@media (max-width: 900px) {
+		.hero { grid-template-columns: 1fr; }
+		.skel-grid { grid-template-columns: 1fr; }
+	}
+
+	@media (max-width: 620px) {
+		/* Поднавигация — одна прокручиваемая строка вместо переносов */
+		.subnav {
+			flex-wrap: nowrap;
+			overflow-x: auto;
+			scrollbar-width: none;
+			border-radius: 16px;
+			padding: 6px;
+			gap: 2px;
+		}
+		.subnav::-webkit-scrollbar { display: none; }
+		.subnav a { flex: none; padding: 7px 12px; font-size: 12.5px; }
+		.subnav .grow { flex: none; width: 4px; }
+		.subnav .chip { flex: none; font-size: 11px; padding: 6px 10px; }
+
+		/* Герой: иконка и температура в одну строку, без пустой дыры справа */
+		.now-in { padding: 16px; gap: 14px; }
+		.now-main { flex-wrap: nowrap; gap: 12px; }
+		.now-main .sky-icon { width: 72px; height: 72px; flex: none; }
+		.temp { font-size: clamp(52px, 15vw, 76px); }
+		.cond { font-size: 16px; }
+		.feels { font-size: 12.5px; }
+		.chips { gap: 6px; }
+
+		/* Неделя: ужимаем колонки, второстепенное скрываем */
+		.day {
+			grid-template-columns: 74px 30px 1fr 88px;
+			gap: 8px;
+			padding: 9px 10px;
+		}
+		.dcond,
+		.dmeta { display: none; }
+		.dname { font-size: 12.5px; }
+		.dname small { font-size: 10px; }
+		.dtemp { font-size: 13px; gap: 7px; }
+		.dicon .sky-icon { width: 30px; height: 30px; }
+		.rail { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+	}
+
+	@media (max-width: 380px) {
+		.now-main .sky-icon { width: 60px; height: 60px; }
+		.temp { font-size: 48px; }
+	}
 </style>

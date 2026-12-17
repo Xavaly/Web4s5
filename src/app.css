@@ -294,18 +294,46 @@ footer.foot {
 }
 footer.foot a { color: var(--accent); font-weight: 700; }
 
+
+.toasts { bottom: 76px; }
+
 @media (max-width: 900px) {
+	.nav { gap: 10px; padding: 0 12px; }
 	.nav-links { display: none; }
-	.search-trigger { min-width: 0; }
-	.search-trigger span, .search-trigger kbd { display: none; }
+	.brand { font-size: 15px; gap: 8px; }
 	.brand small { display: none; }
+	.brand-mark { width: 30px; height: 30px; border-radius: 9px; }
+	/* Поиск сжимается до кнопки-иконки, но не исчезает */
+	.search-trigger { min-width: 0; width: 40px; padding: 0; justify-content: center; }
+	.search-trigger span,
+	.search-trigger kbd { display: none; }
+	.icon-btn { width: 38px; height: 38px; }
 }
+
 @media (max-width: 620px) {
-	:root { --nav-h: 64px; }
-	.status-dot span { display: none; }
-	.toasts { left: 12px; right: 12px; width: auto; }
+	:root { --nav-h: 60px; }
+	.nav { gap: 8px; padding: 0 10px; }
+	/* На узких экранах от бренда остаётся только лого — иначе навигация не влезает */
+	.brand > span:last-child { display: none; }
+	/* Сеть дублируется тостом и плашкой «из кэша» — экономим место */
+	.status-dot { display: none; }
+	.seg button { padding: 6px 10px; font-size: 12px; }
+	.shell { padding: calc(var(--nav-h) + 16px) 12px 96px; }
+	.toasts { left: 10px; right: 10px; width: auto; }
 }
+
+@media (max-width: 380px) {
+	.seg button { padding: 6px 8px; font-size: 11px; }
+	.icon-btn { width: 34px; height: 34px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-	*, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
 	html { scroll-behavior: auto; }
-}   
+}
