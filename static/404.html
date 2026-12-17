@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#04060f" />
+		<title>Страница не найдена — WeatherReport</title>
+		<style>
+			:root {
+				--ink: #04060f;
+				--text: #e9efff;
+				--dim: #a8b6da;
+				--muted: #7f8fb8;
+				--accent: #38bdf8;
+				--glow: #7dd3fc;
+				--magenta: #ff2d9b;
+			}
+			* { box-sizing: border-box; }
+			body {
+				margin: 0;
+				min-height: 100vh;
+				display: grid;
+				place-items: center;
+				padding: 24px 16px;
+				color: var(--text);
+				font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+				background:
+					radial-gradient(90% 70% at 12% -10%, #1b3fd8 0%, transparent 58%),
+					radial-gradient(80% 60% at 92% 6%, #22e0ff 0%, transparent 52%),
+					var(--ink);
+			}
+			.card {
+				width: min(560px, 100%);
+				padding: clamp(26px, 5vw, 46px);
+				border-radius: 28px;
+				border: 1px solid rgba(146, 172, 235, 0.22);
+				background: rgba(12, 18, 42, 0.82);
+				backdrop-filter: blur(18px);
+				box-shadow: 0 30px 70px -30px rgba(2, 6, 20, 0.95);
+				text-align: center;
+			}
+			.code {
+				font-size: clamp(64px, 14vw, 116px);
+				font-weight: 800;
+				line-height: 0.9;
+				letter-spacing: -0.05em;
+				background: linear-gradient(120deg, var(--accent), var(--magenta));
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+			h1 { margin: 12px 0 0; font-size: clamp(20px, 3.4vw, 28px); letter-spacing: -0.03em; }
+			p { margin: 10px auto 0; max-width: 44ch; color: var(--dim); font-size: 14.5px; line-height: 1.6; }
+			.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
+			a {
+				display: inline-flex;
+				padding: 11px 18px;
+				border-radius: 12px;
+				border: 1px solid rgba(146, 172, 235, 0.3);
+				background: rgba(22, 31, 66, 0.78);
+				color: var(--text);
+				font-size: 14px;
+				font-weight: 700;
+				text-decoration: none;
+				transition: transform 160ms, border-color 160ms;
+			}
+			a:hover { transform: translateY(-2px); border-color: var(--accent); }
+			a.primary {
+				border-color: transparent;
+				color: #05070f;
+				background: linear-gradient(120deg, var(--accent), var(--glow));
+			}
+			.foot { margin-top: 20px; font-size: 11.5px; color: var(--muted); }
+		</style>
+	</head>
+	<body>
+		<div class="card">
+			<div class="code">404</div>
+			<h1>Такого экрана нет</h1>
+			<p>
+				Приложение знает два маршрута: обзор погоды и избранные города. Проверьте адрес
+				или вернитесь на главную.
+			</p>
+			<div class="actions">
+				<a class="primary" href="/">Обзор погоды</a>
+				<a href="/favorites">Избранные города</a>
+			</div>
+			<p class="foot">WeatherReport · прогрессивное веб-приложение</p>
+		</div>
+	</body>
+</html>
