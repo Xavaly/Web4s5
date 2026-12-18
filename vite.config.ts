@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 
 // BASE_PATH пустой для корневого домена (Netlify, Cloudflare Pages, username.github.io)
 // и равен '/имя-репозитория' для проектного сайта GitHub Pages.
-const base = (process.env.BASE_PATH ?? '').replace(/\/+$/, '');
+const base ='' //(process.env.BASE_PATH ?? '').replace(/\/+$/, '');
 const asset = (path: string) => `${base}${path}`;
 
 export default defineConfig({

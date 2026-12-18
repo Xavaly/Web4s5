@@ -9,15 +9,9 @@
 		"resolveJsonModule": true,
 		"skipLibCheck": true,
 		"sourceMap": true,
-		"moduleResolution": "bundler"
+		"moduleResolution": "bundler",
+		"noEmit": true
 	},
-	"include": [
-		"src/**/*.ts",
-		"src/**/*.svelte",
-		".svelte-kit/ambient.d.ts",
-		".svelte-kit/types/**/$types.d.ts",
-		"vite.config.ts",
-		"prettier.config.js"
-	],
+	"include": ["src/**/*.ts", "src/**/*.svelte", ".svelte-kit/types/**/$types.d.ts", "vite.config.ts"],
 	"exclude": ["node_modules", "build", "dist", ".svelte-kit/output"]
 }
